@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ist dein Business Video-Ready? | Quiz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* INTRO */
+        .intro {
+            text-align: center;
+            padding: 60px 0;
+        }
+
+        .intro-badge {
+            display: inline-block;
+            background: rgba(255, 107, 53, 0.15);
+            color: #ff6b35;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 24px;
+        }
+
+        .intro h1 {
+            font-size: 42px;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #ffffff 0%, #a0a0a0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .intro p {
+            font-size: 18px;
+            color: #888;
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+
+        .intro-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .intro-stat {
+            text-align: center;
+        }
+
+        .intro-stat-number {
+            font-size: 28px;
+            font-weight: 800;
+            color: #ff6b35;
+        }
+
+        .intro-stat-label {
+            font-size: 13px;
+            color: #666;
+            margin-top: 4px;
+        }
+
+        .btn-start {
+            background: linear-gradient(135deg, #ff6b35 0%, #e8552e 100%);
+            color: #fff;
+            border: none;
+            padding: 18px 48px;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 24px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-start:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(255, 107, 53, 0.4);
+        }
+
+        /* PROGRESS BAR */
+        .progress-container {
+            margin-bottom: 40px;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .progress-label {
+            font-size: 13px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .progress-count {
+            font-size: 13px;
+            color: #ff6b35;
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: #1a1a1a;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b35, #ff8f65);
+            border-radius: 2px;
+            transition: width 0.5s ease;
+        }
+
+        /* QUESTION */
+        .question-section {
+            display: none;
+        }
+
+        .question-section.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-number {
+            font-size: 13px;
+            color: #ff6b35;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .question-text {
+            font-size: 26px;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 32px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            background: #111;
+            border: 2px solid #222;
+            border-radius: 12px;
+            padding: 20px 24px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .option:hover {
+            border-color: #333;
+            background: #151515;
+            transform: translateX(4px);
+        }
+
+        .option.selected {
+            border-color: #ff6b35;
+            background: rgba(255, 107, 53, 0.08);
+        }
+
+        .option-letter {
+            flex-shrink: 0;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: #1a1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+            color: #666;
+            transition: all 0.25s ease;
+        }
+
+        .option.selected .option-letter {
+            background: #ff6b35;
+            color: #fff;
+        }
+
+        .option-text {
+            font-size: 16px;
+            line-height: 1.5;
+            color: #ccc;
+            padding-top: 4px;
+        }
+
+        .option.selected .option-text {
+            color: #fff;
+        }
+
+        /* RESULT */
+        .result-section {
+            display: none;
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .result-section.active {
+            display: block;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .result-score-ring {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 32px;
+        }
+
+        .result-score-ring svg {
+            transform: rotate(-90deg);
+        }
+
+        .result-score-ring circle {
+            fill: none;
+            stroke-width: 8;
+        }
+
+        .ring-bg {
+            stroke: #1a1a1a;
+        }
+
+        .ring-fill {
+            stroke: #ff6b35;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 1.5s ease;
+        }
+
+        .result-score-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        .result-score-number {
+            font-size: 36px;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .result-score-total {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .result-level-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .level-1 .result-level-badge { background: rgba(239, 68, 68, 0.15); color: #ef4444; }
+        .level-2 .result-level-badge { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
+        .level-3 .result-level-badge { background: rgba(59, 130, 246, 0.15); color: #3b82f6; }
+        .level-4 .result-level-badge { background: rgba(34, 197, 94, 0.15); color: #22c55e; }
+
+        .level-1 .ring-fill { stroke: #ef4444; }
+        .level-2 .ring-fill { stroke: #f59e0b; }
+        .level-3 .ring-fill { stroke: #3b82f6; }
+        .level-4 .ring-fill { stroke: #22c55e; }
+
+        .result-title {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .result-description {
+            font-size: 17px;
+            color: #888;
+            line-height: 1.7;
+            margin-bottom: 36px;
+        }
+
+        .result-card {
+            background: #111;
+            border: 1px solid #222;
+            border-radius: 16px;
+            padding: 32px;
+            text-align: left;
+            margin-bottom: 24px;
+        }
+
+        .result-card-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #ff6b35;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .result-card-text {
+            font-size: 16px;
+            color: #ccc;
+            line-height: 1.7;
+        }
+
+        .result-steps {
+            background: #111;
+            border: 1px solid #222;
+            border-radius: 16px;
+            padding: 32px;
+            text-align: left;
+            margin-bottom: 36px;
+        }
+
+        .result-steps-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #ff6b35;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .step-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .step-icon {
+            flex-shrink: 0;
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            background: rgba(255, 107, 53, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            margin-top: 2px;
+        }
+
+        .step-text {
+            font-size: 15px;
+            color: #ccc;
+            line-height: 1.5;
+        }
+
+        /* CTA FORM */
+        .cta-section {
+            background: linear-gradient(135deg, #111 0%, #0d0d0d 100%);
+            border: 1px solid #222;
+            border-radius: 16px;
+            padding: 36px;
+            margin-top: 12px;
+        }
+
+        .cta-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .cta-subtitle {
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 14px 16px;
+            background: #0a0a0a;
+            border: 1px solid #222;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 15px;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input::placeholder {
+            color: #555;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #ff6b35;
+        }
+
+        .form-group select {
+            appearance: none;
+            cursor: pointer;
+        }
+
+        .form-group select option {
+            background: #111;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: linear-gradient(135deg, #ff6b35 0%, #e8552e 100%);
+            color: #fff;
+            border: none;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 24px rgba(255, 107, 53, 0.25);
+            margin-top: 8px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 32px rgba(255, 107, 53, 0.35);
+        }
+
+        .form-note {
+            text-align: center;
+            font-size: 12px;
+            color: #555;
+            margin-top: 12px;
+        }
+
+        /* SUCCESS */
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 32px;
+        }
+
+        .success-message.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .success-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .success-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .success-text {
+            color: #888;
+            font-size: 15px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 600px) {
+            .intro h1 { font-size: 30px; }
+            .intro-stats { gap: 24px; }
+            .intro-stat-number { font-size: 22px; }
+            .question-text { font-size: 22px; }
+            .result-title { font-size: 26px; }
+            .option { padding: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- INTRO SCREEN -->
+    <div id="intro" class="intro">
+        <div class="intro-badge">KOSTENLOSES QUIZ</div>
+        <h1>Ist dein Business Video-Ready?</h1>
+        <p>5 Fragen. 2 Minuten. Finde heraus, wo du stehst &ndash; und was dein gr&ouml;&szlig;ter Hebel ist.</p>
+        <div class="intro-stats">
+            <div class="intro-stat">
+                <div class="intro-stat-number">5</div>
+                <div class="intro-stat-label">Fragen</div>
+            </div>
+            <div class="intro-stat">
+                <div class="intro-stat-number">2 Min</div>
+                <div class="intro-stat-label">Dauer</div>
+            </div>
+            <div class="intro-stat">
+                <div class="intro-stat-number">4</div>
+                <div class="intro-stat-label">Level</div>
+            </div>
+        </div>
+        <button class="btn-start" onclick="startQuiz()">Quiz starten</button>
+    </div>
+
+    <!-- QUIZ SCREEN -->
+    <div id="quiz" style="display:none;">
+        <div class="progress-container">
+            <div class="progress-header">
+                <span class="progress-label">Fortschritt</span>
+                <span class="progress-count" id="progressCount">1 / 5</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 20%"></div>
+            </div>
+        </div>
+
+        <!-- FRAGE 1 -->
+        <div class="question-section active" data-question="1">
+            <div class="question-number">FRAGE 01</div>
+            <div class="question-text">Wie pr&auml;sentiert sich dein Unternehmen aktuell online?</div>
+            <div class="options">
+                <div class="option" onclick="selectOption(this, 1, 1)">
+                    <div class="option-letter">A</div>
+                    <div class="option-text">Website mit Texten und ein paar Stockfotos &ndash; das war's eigentlich</div>
+                </div>
+                <div class="option" onclick="selectOption(this, 1, 2)">
+                    <div class="option-letter">B</div>
+                    <div class="option-text">Moderne Website und aktiv auf Social Media mit Bildern und Grafiken</div>
+                </div>
+                <div class="option" onclick="selectOption(this, 1, 3)">
+                    <div class="option-letter">C</div>
+                    <div class="option-text">Wir haben bereits einzelne Videos (Imagefilm, Erkl&auml;rvideo o.&auml;.)</div>
+                </div>
+                <div class="option" onclick="selectOption(this, 1, 4)">
+                    <div class="option-letter">D</div>
+                    <div class="option-text">Wir produzieren regelm&auml;&szlig;ig Video-Content f&uuml;r mehrere Kan&auml;le</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FRAGE 2 -->
+        <div class="question-section" data-question="2">
+            <div class="question-number">FRAGE 02</div>
+            <div class="question-text">Wie gewinnst du aktuell neue Kunden?</div>
+            <div class="options">
+                <div class="option" onclick="selectOption(this, 2, 1)">
+                    <div class="option-letter">A</div>
+                    <div class="option-text">Haupts&auml;chlich &uuml;ber Empfehlungen und pers&ouml;nliches Netzwerk</div>
+                </div>
+                <div class="option" onclick="selectOption(this, 2, 2)">
+                    <div class="option-letter">B</div>
+                    <div class="option-text">&Uuml;ber Website, SEO und gelegentlich Social Media</div>
+                </div>
+                <div class="option" onclick="selectOption(this, 2, 3)">
+                    <div class="option-letter">C</div>
+                    <div class="option-text">Aktives Content Marketing, aber kaum Video</div>
+                </div>
+                <div class="option" onclick="selectOption(this, 2, 4)">
+                    <div class="option-letter">D</div>
+                    <div class="option-text">Video ist bereits fester Teil unserer Vertriebsstrategie</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FRAGE 3 -->
+        <div class="question-section" data-question="3">
+            <div class="question-number">FRAGE 03</div>
+            <div class="question-text">Wie gut k&ouml;nnen potenzielle Kunden dein Unternehmen &bdquo;erleben&ldquo; bevor sie kaufen?</div>
+            <div class="options">
+                <div class="option" onclick="selectOption(this, 3, 1)">
+                    <div class="option-letter">A</div>
+                    <div class="option-text">Gar nicht &ndash; sie sehen nur die Website und vielleicht ein PDF</div>
+                </div>
+                <div class="option" onclick="selectOption(this, 3, 2)">
+                    <div class="option-letter">B</div>
+                    <div class="option-text">Sie k&ouml;nnen Referenzen und Case Studies lesen</div>
+                </div>
+                <div class="option" onclick="selectOption(this, 3, 3)">
+                    <div class="option-letter">C</div>
+                    <div class="option-text">Es gibt Fotos vom Team und Behind-the-Scenes Content</div>
+                </div>
+                <div class="option" onclick="selectOption(this, 3, 4)">
+                    <div class="option-letter">D</div>
+                    <div class="option-text">Wir zeigen Team, Arbeit und Kundenstimmen auf Video</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FRAGE 4 -->
+        <div class="question-section" data-question="4">
+            <div class="question-number">FRAGE 04</div>
+            <div class="question-text">Wie stehst du zum Thema Video-Produktion?</div>
+            <div class="options">
+                <div class="option" onclick="selectOption(this, 4, 1)">
+                    <div class="option-letter">A</div>
+                    <div class="option-text">Ich wei&szlig; dass Video wichtig ist, aber keine Ahnung wo ich anfangen soll</div>
+                </div>
+                <div class="option" onclick="selectOption(this, 4, 2)">
+                    <div class="option-letter">B</div>
+                    <div class="option-text">Schon dr&uuml;ber nachgedacht, aber es scheitert an Zeit, Budget oder Know-how</div>
+                </div>
+                <div class="option" onclick="selectOption(this, 4, 3)">
+                    <div class="option-letter">C</div>
+                    <div class="option-text">Wir haben schon was produziert, aber nicht strategisch</div>
+                </div>
+                <div class="option" onclick="selectOption(this, 4, 4)">
+                    <div class="option-letter">D</div>
+                    <div class="option-text">Wir haben ein klares Konzept und brauchen den richtigen Partner</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FRAGE 5 -->
+        <div class="question-section" data-question="5">
+            <div class="question-number">FRAGE 05</div>
+            <div class="question-text">Wo siehst du dein Unternehmen in 12 Monaten?</div>
+            <div class="options">
+                <div class="option" onclick="selectOption(this, 5, 1)">
+                    <div class="option-letter">A</div>
+                    <div class="option-text">Erstmal &uuml;berleben und bestehende Kunden halten</div>
+                </div>
+                <div class="option" onclick="selectOption(this, 5, 2)">
+                    <div class="option-letter">B</div>
+                    <div class="option-text">Mehr Sichtbarkeit und als Experte wahrgenommen werden</div>
+                </div>
+                <div class="option" onclick="selectOption(this, 5, 3)">
+                    <div class="option-letter">C</div>
+                    <div class="option-text">Systematisch neue Kunden gewinnen und skalieren</div>
+                </div>
+                <div class="option" onclick="selectOption(this, 5, 4)">
+                    <div class="option-letter">D</div>
+                    <div class="option-text">Die Nr. 1 in meiner Branche werden und den Markt dominieren</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RESULT SCREEN -->
+    <div id="result" class="result-section">
+        <div class="result-score-ring">
+            <svg width="160" height="160">
+                <circle class="ring-bg" cx="80" cy="80" r="68"></circle>
+                <circle class="ring-fill" id="ringFill" cx="80" cy="80" r="68"
+                    stroke-dasharray="427.26"
+                    stroke-dashoffset="427.26"></circle>
+            </svg>
+            <div class="result-score-text">
+                <div class="result-score-number" id="scoreNumber">0</div>
+                <div class="result-score-total">von 20</div>
+            </div>
+        </div>
+
+        <div class="result-level-badge" id="levelBadge"></div>
+        <h2 class="result-title" id="resultTitle"></h2>
+        <p class="result-description" id="resultDescription"></p>
+
+        <div class="result-card">
+            <div class="result-card-title">DEIN GR&Ouml;SSTER HEBEL</div>
+            <div class="result-card-text" id="resultHebel"></div>
+        </div>
+
+        <div class="result-steps">
+            <div class="result-steps-title">DEINE N&Auml;CHSTEN SCHRITTE</div>
+            <div id="resultSteps"></div>
+        </div>
+
+        <!-- CTA FORM -->
+        <div class="cta-section" id="ctaForm">
+            <div class="cta-title">Deine Auswertung als PDF</div>
+            <div class="cta-subtitle">Plus 3 konkrete Tipps passend zu deinem Level</div>
+            <div class="form-group">
+                <input type="text" id="formName" placeholder="Vorname">
+            </div>
+            <div class="form-group">
+                <input type="email" id="formEmail" placeholder="E-Mail Adresse">
+            </div>
+            <div class="form-group">
+                <input type="text" id="formCompany" placeholder="Unternehmen (optional)">
+            </div>
+            <div class="form-group">
+                <select id="formBranche">
+                    <option value="" disabled selected>Branche w&auml;hlen</option>
+                    <option value="dienstleistung">Dienstleistung</option>
+                    <option value="produktion">Produktion / Handwerk</option>
+                    <option value="handel">Handel / E-Commerce</option>
+                    <option value="technologie">Technologie / SaaS</option>
+                    <option value="agentur">Agentur / Beratung</option>
+                    <option value="sonstiges">Sonstiges</option>
+                </select>
+            </div>
+            <button class="btn-submit" onclick="submitForm()">Auswertung erhalten</button>
+            <div class="form-note">Kein Spam. Kein Bullshit. Jederzeit abmeldbar.</div>
+        </div>
+
+        <div class="success-message" id="successMessage">
+            <div class="success-icon">&#10003;</div>
+            <div class="success-title">Check dein Postfach!</div>
+            <div class="success-text">Deine pers&ouml;nliche Auswertung ist unterwegs. Schau auch im Spam-Ordner nach.</div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    const answers = {};
+    const totalQuestions = 5;
+
+    const results = {
+        1: {
+            badge: "LEVEL 1: UNSICHTBAR",
+            title: "Dein Business ist digital unsichtbar",
+            description: "Du verl\u00e4sst dich auf Empfehlungen und hoffst, dass Kunden dich irgendwie finden. Das funktioniert \u2013 bis es nicht mehr funktioniert. Die gute Nachricht: Du hast das gr\u00f6\u00dfte Wachstumspotenzial.",
+            hebel: "Ein einziges, professionelles Vorstellungsvideo kann deine Conversion-Rate um bis zu 80% steigern. 60 Sekunden \u201eWer wir sind\u201c auf deiner Website ver\u00e4ndert alles. Deine Besucher sehen endlich ein Gesicht, eine Stimme, eine Geschichte \u2013 und Vertrauen entsteht sofort.",
+            steps: [
+                "Identifiziere die eine Seite auf deiner Website, die am meisten Traffic bekommt",
+                "Erstelle ein 60-Sekunden Vorstellungsvideo f\u00fcr genau diese Seite",
+                "Buche ein kostenloses 15-Min Strategiegespr\u00e4ch \u2013 wir zeigen dir welches Video den gr\u00f6\u00dften Impact h\u00e4tte"
+            ]
+        },
+        2: {
+            badge: "LEVEL 2: AUFWACHEND",
+            title: "Du bist sichtbar \u2013 aber hebst dich nicht ab",
+            description: "Du bist online pr\u00e4sent, aber dein Content sieht aus wie der von allen anderen. Texte und Bilder allein reichen 2026 nicht mehr. Deine Konkurrenz hat das bereits verstanden.",
+            hebel: "Verwandle deine besten Referenzen in Video-Testimonials. Nichts \u00fcberzeugt st\u00e4rker als ein echter Kunde, der vor der Kamera von dir schw\u00e4rmt. Ein gutes Testimonial-Video ersetzt 100 Textbewertungen.",
+            steps: [
+                "Frag deine 3 zufriedensten Kunden, ob sie ein kurzes Video-Statement geben w\u00fcrden",
+                "Erstelle eine \u201eSocial Proof\u201c-Seite auf deiner Website mit Video-Testimonials",
+                "Lade unseren Video-Content Starter Guide herunter \u2013 3 Video-Typen die sofort umsetzbar sind"
+            ]
+        },
+        3: {
+            badge: "LEVEL 3: BEREIT",
+            title: "Du hast die Grundlagen \u2013 jetzt fehlt das System",
+            description: "Du produzierst bereits Content, aber ohne klare Strategie. Mal ein Video hier, mal ein Post da. Was dir fehlt ist ein System, das regelm\u00e4\u00dfig hochwertigen Content liefert \u2013 ohne dass du jede Woche drehen musst.",
+            hebel: "Ein Video-Content-System: 1 Drehtag = Content f\u00fcr 4 Wochen. Aus einem 30-Min Interview entstehen 8-12 Kurzvideos, 20+ Social Media Posts und ein kompletter Newsletter. Das ist der Unterschied zwischen \u201eab und zu mal was posten\u201c und einer echten Content-Maschine.",
+            steps: [
+                "Definiere 3 Kernthemen, \u00fcber die du als Experte sprechen kannst",
+                "Plane einen monatlichen Content-Drehtag in deinem Kalender ein",
+                "Buche einen 60-Min Video-Strategie-Workshop \u2013 wir erstellen deinen Content-Plan f\u00fcr 3 Monate"
+            ]
+        },
+        4: {
+            badge: "LEVEL 4: VIDEO-READY",
+            title: "Du geh\u00f6rst zu den Top 10%",
+            description: "Du nutzt Video bereits strategisch. Die meisten deiner Konkurrenten sind noch auf Level 1-2. Jetzt geht es darum, den Vorsprung auszubauen und mit Premium-Produktionen deine Marke auf das n\u00e4chste Level zu heben.",
+            hebel: "Cineastische Brand-Filme, Series-Content und datengetriebene Video-Ads. W\u00e4hrend deine Konkurrenz noch \u00fcberlegt ob sie \u00fcberhaupt Videos braucht, dominierst du mit Produktionsqualit\u00e4t, die Emotionen ausl\u00f6st und im Ged\u00e4chtnis bleibt.",
+            steps: [
+                "Analysiere welche deiner bestehenden Videos die beste Performance haben \u2013 und warum",
+                "Entwickle ein Branded-Content-Format (Serie), das deine Zielgruppe regelm\u00e4\u00dfig zur\u00fcckbringt",
+                "Lass uns \u00fcber eine langfristige Partnerschaft sprechen \u2013 als dein externes Video-Team"
+            ]
+        }
+    };
+
+    function startQuiz() {
+        document.getElementById('intro').style.display = 'none';
+        document.getElementById('quiz').style.display = 'block';
+    }
+
+    function selectOption(element, question, points) {
+        // Remove previous selection
+        const options = element.parentElement.querySelectorAll('.option');
+        options.forEach(opt => opt.classList.remove('selected'));
+
+        // Select current
+        element.classList.add('selected');
+        answers[question] = points;
+
+        // Auto-advance after delay
+        setTimeout(() => {
+            if (question < totalQuestions) {
+                nextQuestion(question);
+            } else {
+                showResult();
+            }
+        }, 400);
+    }
+
+    function nextQuestion(current) {
+        const currentSection = document.querySelector(`.question-section[data-question="${current}"]`);
+        const nextSection = document.querySelector(`.question-section[data-question="${current + 1}"]`);
+
+        currentSection.classList.remove('active');
+        nextSection.classList.add('active');
+
+        // Update progress
+        const next = current + 1;
+        document.getElementById('progressCount').textContent = `${next} / ${totalQuestions}`;
+        document.getElementById('progressFill').style.width = `${(next / totalQuestions) * 100}%`;
+    }
+
+    function showResult() {
+        const totalScore = Object.values(answers).reduce((sum, val) => sum + val, 0);
+        let level;
+        if (totalScore <= 8) level = 1;
+        else if (totalScore <= 12) level = 2;
+        else if (totalScore <= 16) level = 3;
+        else level = 4;
+
+        const data = results[level];
+
+        document.getElementById('quiz').style.display = 'none';
+
+        const resultEl = document.getElementById('result');
+        resultEl.classList.add(`level-${level}`);
+        resultEl.classList.add('active');
+
+        // Animate score ring
+        const circumference = 2 * Math.PI * 68;
+        const offset = circumference - (totalScore / 20) * circumference;
+        setTimeout(() => {
+            document.getElementById('ringFill').style.strokeDashoffset = offset;
+        }, 100);
+
+        // Animate score number
+        animateNumber('scoreNumber', 0, totalScore, 1200);
+
+        // Fill content
+        document.getElementById('levelBadge').textContent = data.badge;
+        document.getElementById('resultTitle').textContent = data.title;
+        document.getElementById('resultDescription').textContent = data.description;
+        document.getElementById('resultHebel').textContent = data.hebel;
+
+        const stepsHtml = data.steps.map((step, i) =>
+            `<div class="step-item">
+                <div class="step-icon">${i + 1}</div>
+                <div class="step-text">${step}</div>
+            </div>`
+        ).join('');
+        document.getElementById('resultSteps').innerHTML = stepsHtml;
+    }
+
+    function animateNumber(elementId, start, end, duration) {
+        const el = document.getElementById(elementId);
+        const startTime = performance.now();
+
+        function update(currentTime) {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const current = Math.round(start + (end - start) * eased);
+            el.textContent = current;
+            if (progress < 1) requestAnimationFrame(update);
+        }
+        requestAnimationFrame(update);
+    }
+
+    function submitForm() {
+        const name = document.getElementById('formName').value.trim();
+        const email = document.getElementById('formEmail').value.trim();
+
+        if (!name || !email) {
+            alert('Bitte Vorname und E-Mail eingeben.');
+            return;
+        }
+
+        if (!email.includes('@') || !email.includes('.')) {
+            alert('Bitte eine g\u00fcltige E-Mail eingeben.');
+            return;
+        }
+
+        const totalScore = Object.values(answers).reduce((sum, val) => sum + val, 0);
+        const formData = {
+            name: name,
+            email: email,
+            company: document.getElementById('formCompany').value.trim(),
+            branche: document.getElementById('formBranche').value,
+            score: totalScore,
+            answers: answers,
+            timestamp: new Date().toISOString()
+        };
+
+        fetch('https://hook.eu1.make.com/90l0soyaa0ddc1wdxj6ruq6tc0fmjr32', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(formData)
+        }).catch(function(err) { console.error('Webhook error:', err); });
+
+        document.getElementById('ctaForm').style.display = 'none';
+        document.getElementById('successMessage').classList.add('active');
+    }
+</script>
+
+</body>
+</html>
